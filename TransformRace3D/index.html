@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+ <meta name="theme-color" content="#0993fa">
+ <title>Гонка превращений 3D</title>
+ <link rel="icon" href="assets/v0.webp">
+ <link rel="stylesheet" href="styles.css">
+ <script>
+   window.platform = new Promise(resolve=>{
+     if(location.protocol==='file:'||!window.YaGames&&['localhost','127.0.0.1','[::1]'].includes(location.hostname))return resolve(null);
+     function init(){Promise.resolve().then(()=>YaGames.init()).then(resolve,()=>resolve(null))}
+     if(window.YaGames)return init();
+     const script=document.createElement('script');script.src='/sdk.js';script.async=true;script.onload=init;script.onerror=()=>resolve(null);document.head.append(script);
+   });
+ </script>
+ <script defer src="game.js"></script>
+</head>
+<body>
+ <main id="home" hidden>
+   <canvas id="poster"></canvas>
+   <div id="art" aria-hidden="true">
+    <div class="boat"><img src="assets/boat.webp"></div>
+    <div class="heli"><img src="assets/heli.webp"></div>
+    <div class="red"><img src="assets/red.webp"><i class="gleam"></i><i class="gleam"></i></div>
+   </div>
+   <div id="menu"></div>
+ </main>
+ <canvas id="world" hidden></canvas>
+ <div id="hud" hidden></div>
+ <div id="overlay" hidden></div>
+ <div id="confetti"></div>
+ <div id="toast" role="status"></div>
+ <div id="boot"><div class="spinner"></div></div>
+</body></html>
